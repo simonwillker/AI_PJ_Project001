@@ -1,0 +1,20 @@
+<apex:page standardController="Account" extensions="AccountOpportunityController" showHeader="true" sidebar="false">
+    <apex:pageBlock title="{!IF(account.Name != null, account.Name, 'Account')} の商談">
+        <apex:outputPanel rendered="{!hasOpportunities}">
+            <apex:pageBlockTable value="{!opportunities}" var="opp">
+                <apex:column headerValue="商談">
+                    <apex:outputLink value="/{!opp.Id}">{!opp.Name}</apex:outputLink>
+                </apex:column>
+                <apex:column headerValue="ステージ" value="{!opp.StageName}"/>
+                <apex:column headerValue="完了日" value="{!opp.CloseDate}"/>
+                <apex:column headerValue="金額" value="{!opp.Amount}"/>
+                <apex:column headerValue="確度" value="{!opp.Probability}"/>
+            </apex:pageBlockTable>
+        </apex:outputPanel>
+        <apex:outputPanel rendered="{!NOT(hasOpportunities)}">
+            <apex:pageMessage title="商談なし" severity="info">
+                このアカウントに紐づく商談は存在しません。
+            </apex:pageMessage>
+        </apex:outputPanel>
+    </apex:pageBlock>
+</apex:page>
